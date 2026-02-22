@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmo Arena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- MAIN MENU -->
+  <div id="menuScreen" class="screen active">
+    <div class="menu-content">
+      <h1 class="game-title">COSMO<span class="accent">ARENA</span></h1>
+      <p class="subtitle">SURVIVE THE COSMOS</p>
+      <div class="menu-buttons">
+        <button class="neon-btn" id="btnSingleplayer">SOLO CAMPAIGN</button>
+        <button class="neon-btn secondary" id="btnMultiplayer">MULTIPLAYER</button>
+        <button class="neon-btn tertiary" id="btnControls">CONTROLS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTIPLAYER LOBBY -->
+  <div id="lobbyScreen" class="screen">
+    <div class="panel">
+      <h2 class="panel-title">MULTIPLAYER <span class="accent">LOBBY</span></h2>
+      <div class="lobby-options">
+        <input type="text" id="playerNameInput" class="neon-input" placeholder="Enter callsign..." maxlength="16">
+        <div class="mode-select">
+          <button class="neon-btn small active" id="btnModeClassic" data-mode="classic">CLASSIC</button>
+          <button class="neon-btn small" id="btnModeEndless" data-mode="endless">ENDLESS CO-OP</button>
+        </div>
+        <div class="room-section">
+          <button class="neon-btn" id="btnCreateRoom">CREATE ROOM</button>
+          <div class="room-join">
+            <input type="text" id="roomIdInput" class="neon-input" placeholder="Room code...">
+            <button class="neon-btn small" id="btnJoinRoom">JOIN</button>
+          </div>
+        </div>
+        <div id="lobbyStatus" class="status-text"></div>
+        <div id="playerList" class="player-list"></div>
+      </div>
+      <button class="neon-btn tertiary" id="btnBackLobby">BACK</button>
+    </div>
+  </div>
+
+  <!-- CONTROLS SCREEN -->
+  <div id="controlsScreen" class="screen">
+    <div class="panel">
+      <h2 class="panel-title">CONTROLS</h2>
+      <div class="controls-grid">
+        <div class="ctrl"><kbd>W A S D</kbd><span>Move</span></div>
+        <div class="ctrl"><kbd>MOUSE</kbd><span>Aim</span></div>
+        <div class="ctrl"><kbd>LMB</kbd><span>Shoot</span></div>
+        <div class="ctrl"><kbd>1-9</kbd><span>Switch Weapon</span></div>
+        <div class="ctrl"><kbd>B</kbd><span>Open Shop</span></div>
+        <div class="ctrl"><kbd>ESC</kbd><span>Pause</span></div>
+        <div class="ctrl"><kbd>R</kbd><span>Reload</span></div>
+        <div class="ctrl"><kbd>SHIFT</kbd><span>Dash</span></div>
+      </div>
+      <button class="neon-btn tertiary" id="btnBackControls">BACK</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top-left">
+      <div class="hp-bar-container">
+        <div class="hp-bar" id="hpBar"></div>
+        <span class="hp-text" id="hpText">100/100</span>
+      </div>
+      <div class="hud-stats">
+        <span id="killCounter" class="hud-stat">KILLS: 0</span>
+        <span id="currencyDisplay" class="hud-stat accent">⬡ 0</span>
+      </div>
+    </div>
+    <div class="hud-top-center">
+      <div id="bossBar" class="boss-bar hidden">
+        <span id="bossName" class="boss-name">BOSS</span>
+        <div class="boss-hp-container">
+          <div class="boss-hp" id="bossHp"></div>
+        </div>
+      </div>
+      <div id="waveInfo" class="wave-info"></div>
+    </div>
+    <div class="hud-top-right">
+      <div id="weaponDisplay" class="weapon-display">
+        <span class="weapon-name" id="weaponName">PISTOL</span>
+        <span class="weapon-num" id="weaponNum">1</span>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <div class="weapon-bar" id="weaponBar"></div>
+    </div>
+  </div>
+
+  <!-- SHOP -->
+  <div id="shopScreen" class="screen">
+    <div class="panel shop-panel">
+      <h2 class="panel-title">UPGRADE <span class="accent">SHOP</span></h2>
+      <div class="shop-currency">⬡ <span id="shopCurrency">0</span></div>
+      <div class="shop-grid" id="shopGrid"></div>
+      <button class="neon-btn tertiary" id="btnCloseShop">CLOSE [B]</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="gameOverScreen" class="screen">
+    <div class="panel">
+      <h1 class="game-over-title">MISSION <span class="accent">FAILED</span></h1>
+      <div class="stats-summary">
+        <div class="stat-row"><span>Kills</span><span id="goKills">0</span></div>
+        <div class="stat-row"><span>Bosses Defeated</span><span id="goBosses">0</span></div>
+        <div class="stat-row"><span>Survival Time</span><span id="goTime">0:00</span></div>
+        <div class="stat-row"><span>Score</span><span id="goScore" class="accent">0</span></div>
+      </div>
+      <div class="menu-buttons">
+        <button class="neon-btn" id="btnRetry">RETRY</button>
+        <button class="neon-btn tertiary" id="btnMainMenu">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pauseScreen" class="screen">
+    <div class="panel">
+      <h2 class="panel-title">PAUSED</h2>
+      <div class="menu-buttons">
+        <button class="neon-btn" id="btnResume">RESUME</button>
+        <button class="neon-btn tertiary" id="btnQuit">QUIT TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
